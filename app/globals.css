@@ -1,26 +1,22 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+  Design tokens. Deliberately neutral for now: the visual identity
+  gets built later. Change values here and the whole site follows.
+*/
+@theme {
+  --color-bg: #111111;
+  --color-surface: #1b1b1b;
+  --color-line: #2c2c2c;
+  --color-fg: #ededed;
+  --color-muted: #8a8a8a;
+  --color-accent: #e0e0e0;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-fg);
 }

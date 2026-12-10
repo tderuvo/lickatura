@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lickatura Project
 
-## Getting Started
-
-First, run the development server:
+Site for the Lickatura Project, a solo album project. Next.js 16 (App Router) + Tailwind v4, deployed on Netlify from `main`.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev   # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | Where |
+| --- | --- |
+| Site name, tagline, nav | `content/site.ts` |
+| Albums, track lists, lyrics | `content/albums.ts` (newest first) |
+| Gallery photos | `content/gallery.ts` + image files in `public/gallery/` |
+| Album audio and covers | `public/albums/<album-slug>/` (`cover.jpg`, `audio/*.mp3`) |
+| Colors and fonts | `@theme` block in `app/globals.css` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Routes
 
-## Learn More
+- `/` home, featuring the latest album
+- `/music` all albums; `/music/[album]` album page with the player
+- `/lyrics` all lyrics; `/lyrics/[album]/[track]` one song
+- `/gallery` photos
+- `/about`
 
-To learn more about Next.js, take a look at the following resources:
+## Adding an album
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Add files under `public/albums/<slug>/`.
+2. Add an entry at the top of `albums` in `content/albums.ts`, with `src` and `lyrics` per track.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Album and lyrics pages are prerendered at build time from that list.
 
-## Deploy on Vercel
+## Deploying
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Pushing to `main` deploys to production on Netlify.
