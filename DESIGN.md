@@ -60,3 +60,9 @@ What's shared is behaviour and data, not looks:
 ## Later
 
 Credits and liner notes, photo galleries for each album, an album-specific fig for each world, and custom audio controls in place of the native ones.
+
+## Lyrics
+
+Lyrics are kept as raw Suno text, one file per song, in `content/lyrics/<album>/<NN>-<track>.txt` (see `content/lyrics/README.md`). `lib/lyrics.ts` reads them at build time. Suno's section tags give a song its shape, and its production notes are kept in the file but never shown. `components/LyricSheet.tsx` renders the sections, and each album styles them.
+
+Each album has a lyric-sheet icon in its header (`components/LyricsLink.tsx`) that leads to the album's lyrics index at `/<album>/lyrics`. On Noche Cubana that's the *Cancionero*; on Off The Menu it's a menu card. Every song has its own page at `/<album>/lyrics/<track>`, with previous/next links. Songs without lyrics yet show as "pronto" or "soon". This is the plain first version that gets the words captured; how lyrics are displayed (read-along with the player, translations, synced lines) is still to be explored.

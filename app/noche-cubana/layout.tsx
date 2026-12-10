@@ -1,5 +1,6 @@
 import { Aleo, Libre_Caslon_Text } from 'next/font/google';
 import { HomeFig } from '@/components/HomeFig';
+import { LyricsLink } from '@/components/LyricsLink';
 
 /*
   NOCHE CUBANA: a black-and-white night in Havana.
@@ -27,8 +28,9 @@ export default function NocheCubanaLayout({ children }: LayoutProps<'/noche-cuba
       className={`${slab.variable} ${caslon.variable} flex flex-1 flex-col bg-[#0b0b0b] text-[#ece6da] selection:bg-[#ece6da] selection:text-[#0b0b0b]`}
       style={{ fontFamily: 'var(--font-nc), serif' }}
     >
-      <header className="px-4 pt-[max(1rem,env(safe-area-inset-top))]">
+      <header className="flex items-center justify-between px-4 pt-[max(1rem,env(safe-area-inset-top))]">
         <HomeFig className="opacity-80 hover:opacity-100" />
+        <LyricsLink href="/noche-cubana/lyrics" label="Cancionero: the lyrics" className="opacity-80 hover:opacity-100" />
       </header>
       <div className="flex-1 pb-[max(4rem,env(safe-area-inset-bottom))]">{children}</div>
     </div>

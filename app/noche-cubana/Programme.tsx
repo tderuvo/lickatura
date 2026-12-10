@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import type { Album } from '@/content/types';
 import { useAlbumPlayer } from '@/hooks/useAlbumPlayer';
 import { groupBySide } from '@/lib/albums';
@@ -38,14 +37,6 @@ export function Programme({ album }: { album: Album }) {
                       {isCurrent && player.playing ? '♪' : ''}
                     </span>
                   </button>
-                  {t.lyrics && (
-                    <Link
-                      href={`/noche-cubana/lyrics/${t.slug}`}
-                      className="-mt-1 text-[0.65rem] tracking-[0.3em] uppercase opacity-50 hover:opacity-100"
-                    >
-                      Lyrics
-                    </Link>
-                  )}
                 </li>
               );
             })}

@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import type { Album } from '@/content/types';
 import { useAlbumPlayer } from '@/hooks/useAlbumPlayer';
 import { groupBySide } from '@/lib/albums';
@@ -41,14 +40,6 @@ export function Menu({ album }: { album: Album }) {
                       {isCurrent && player.playing ? 'serving' : `No. ${String(t.number).padStart(2, '0')}`}
                     </span>
                   </button>
-                  {t.lyrics && (
-                    <Link
-                      href={`/off-the-menu/lyrics/${t.slug}`}
-                      className="flex min-h-11 items-center text-xs font-bold uppercase underline"
-                    >
-                      Lyrics
-                    </Link>
-                  )}
                 </li>
               );
             })}

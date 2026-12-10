@@ -1,15 +1,13 @@
 export type Track = {
   /** Track number on the album, starting at 1. */
   number: number;
-  /** URL-safe id, used for /<album>/lyrics/<track>. */
+  /** URL-safe id, used for /<album>/lyrics/<track>. Lyrics live in content/lyrics/<album>/<NN>-<slug>.txt. */
   slug: string;
   title: string;
   /** Record side, as printed on the back cover, e.g. "Lado A" or "Side B". */
   side?: string;
   /** Path under /public, e.g. "/albums/album-one/audio/01-song.mp3". Leave empty until the file is added. */
   src?: string;
-  /** Plain-text lyrics. Blank lines separate verses. Leave undefined for instrumentals. */
-  lyrics?: string;
 };
 
 export type Album = {
