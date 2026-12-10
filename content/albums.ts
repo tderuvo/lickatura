@@ -1,15 +1,15 @@
 import type { Album } from './types';
 
-// Newest album first. Each new solo album is one new entry here,
-// plus its files in /public/albums/<slug>/.
+// Albums in display order (landing page, /music, /lyrics).
+// Each new solo album is one new entry here, plus its files in /public/albums/<slug>/.
 //
-// PLACEHOLDERS: replace with the real titles, years and track lists.
+// PLACEHOLDERS: years and track lists still need the real details.
 export const albums: Album[] = [
   {
-    slug: 'album-one',
-    title: 'Album One',
+    slug: 'noche-cubana',
+    title: 'Noche Cubana',
     year: 2026,
-    cover: undefined,
+    cover: '/albums/noche-cubana/cover.jpg',
     description: undefined,
     tracks: [
       { number: 1, slug: 'track-one', title: 'Track One' },
@@ -18,10 +18,10 @@ export const albums: Album[] = [
     ],
   },
   {
-    slug: 'album-two',
-    title: 'Album Two',
+    slug: 'off-the-menu',
+    title: 'Off The Menu',
     year: 2026,
-    cover: undefined,
+    cover: '/albums/off-the-menu/cover.jpg',
     description: undefined,
     tracks: [
       { number: 1, slug: 'track-one', title: 'Track One' },
