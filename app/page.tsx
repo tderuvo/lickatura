@@ -16,8 +16,8 @@ import { getAlbums } from '@/lib/albums';
   Clicking a sleeve opens the album: see components/CoverSpread.tsx.
 */
 
-// This album has no sleeve on the table: a fresco fig hangs in its place,
-// and only the fig's heart opens it (components/FrescoFig.tsx).
+// This album has no sleeve on the table: a fig is sketched on the wall in its
+// place, and only the fig's core opens it (components/FrescoFig.tsx).
 const FIG_DOOR = 'off-the-menu';
 
 // Per-position "how it was put down": the sleeve's tilt (record tilts with it)
@@ -51,7 +51,8 @@ export default function Landing() {
           if (album.slug === FIG_DOOR) {
             return (
               <li key={album.slug} className={`${p.li} w-[62vw] max-w-72 sm:w-[min(28vw,22rem)] sm:max-w-none sm:self-auto`}>
-                <div className={`drop-shadow-[0_8px_18px_rgba(0,0,0,0.16)] ${p.sleeve}`}>
+                {/* Drawn on the wall, not put down on the table: no tilt, no shadow. The text colour is the ink. */}
+                <div className="text-[#3a3a3a]">
                   <FrescoFig href={`/${album.slug}`} label={`Enter ${album.title}`} />
                 </div>
               </li>
