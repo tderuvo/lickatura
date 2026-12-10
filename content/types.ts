@@ -4,6 +4,8 @@ export type Track = {
   /** URL-safe id, used for /<album>/lyrics/<track>. */
   slug: string;
   title: string;
+  /** Record side, as printed on the back cover, e.g. "Lado A" or "Side B". */
+  side?: string;
   /** Path under /public, e.g. "/albums/album-one/audio/01-song.mp3". Leave empty until the file is added. */
   src?: string;
   /** Plain-text lyrics. Blank lines separate verses. Leave undefined for instrumentals. */
