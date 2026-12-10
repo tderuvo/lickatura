@@ -1,22 +1,19 @@
 @import "tailwindcss";
 
 /*
-  Design tokens. Deliberately neutral for now: the visual identity
-  gets built later. Change values here and the whole site follows.
+  House tokens: the only styling the whole site shares.
+  Crisp white paper, black ink. Each album's world sets its own
+  palette and fonts in its own layout; nothing here should leak in.
 */
 @theme {
-  --color-bg: #111111;
-  --color-surface: #1b1b1b;
-  --color-line: #2c2c2c;
-  --color-fg: #ededed;
-  --color-muted: #8a8a8a;
-  --color-accent: #e0e0e0;
+  --color-paper: #ffffff;
+  --color-ink: #111111;
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 body {
-  background: var(--color-bg);
-  color: var(--color-fg);
+  background: var(--color-paper);
+  color: var(--color-ink);
 }

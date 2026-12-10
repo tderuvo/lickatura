@@ -1,27 +1,66 @@
 import Link from 'next/link';
 import { AlbumCover } from '@/components/AlbumCover';
+import { Fig } from '@/components/Fig';
+import { Vinyl } from '@/components/Vinyl';
 import { site } from '@/content/site';
 import { getAlbums } from '@/lib/albums';
 
-// The front door: album covers only, no menus. Each cover leads inside.
+/*
+  The front door: white paper, the fig, and the albums as objects on a table.
+  Sleeves sit at a slight tilt, as if just put down. On phones they zigzag
+  down the page with the record already peeking out; on laptops they sit
+  side by side and the record rolls out of the sleeve on hover.
+*/
+
+// Per-position "how it was put down": the sleeve's tilt (record tilts with it)
+// and where the record sits. Cycles if there are more albums.
+const placements: { li: string; sleeve: string; record: string }[] = [
+  {
+    li: 'self-start',
+    sleeve: '-rotate-3 sm:-rotate-[5deg] sm:translate-y-6',
+    record:
+      'translate-x-[26%] rotate-[30deg] sm:translate-x-0 sm:rotate-0 sm:group-hover:-translate-x-[38%] sm:group-hover:-rotate-[70deg] sm:group-focus-visible:-translate-x-[38%]',
+  },
+  {
+    li: 'self-end',
+    sleeve: 'rotate-2 sm:rotate-[4deg] sm:-translate-y-4',
+    record:
+      '-translate-x-[26%] -rotate-[30deg] sm:translate-x-0 sm:rotate-0 sm:group-hover:translate-x-[38%] sm:group-hover:rotate-[70deg] sm:group-focus-visible:translate-x-[38%]',
+  },
+];
+
 export default function Landing() {
   const albums = getAlbums();
 
   return (
-    <main className="flex flex-1 items-center justify-center px-6 py-10 pt-[max(2.5rem,env(safe-area-inset-top))] pb-[max(2.5rem,env(safe-area-inset-bottom))]">
+    <main className="flex flex-1 flex-col items-center justify-center overflow-x-clip px-6 pt-[max(2.5rem,env(safe-area-inset-top))] pb-[max(3rem,env(safe-area-inset-bottom))]">
       <h1 className="sr-only">{site.name}</h1>
-      <ul className="flex w-full max-w-4xl flex-col items-center gap-8 sm:flex-row sm:justify-center sm:gap-12">
-        {albums.map((album) => (
-          <li key={album.slug} className="w-[min(72vw,22rem)] sm:w-[min(38vw,24rem)]">
-            <Link
-              href={`/music/${album.slug}`}
-              aria-label={`Enter: ${album.title}`}
-              className="block transition duration-300 hover:scale-[1.02] focus-visible:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg active:scale-[0.99]"
-            >
-              <AlbumCover album={album} size={384} preload />
-            </Link>
-          </li>
-        ))}
+      <Fig className="mb-12 w-14 text-ink sm:mb-14 sm:w-20" title={null} />
+
+      <ul className="flex w-full max-w-sm flex-col gap-10 sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-[8vw]">
+        {albums.map((album, i) => {
+          const p = placements[i % placements.length];
+          return (
+            <li key={album.slug} className={`${p.li} w-[62vw] max-w-72 sm:w-[min(28vw,22rem)] sm:max-w-none sm:self-auto`}>
+              <Link
+                href={`/${album.slug}`}
+                aria-label={`Enter ${album.title}`}
+                className={`group relative block outline-none transition duration-500 ease-out hover:rotate-0 hover:translate-y-0 focus-visible:rotate-0 motion-reduce:transition-none ${p.sleeve}`}
+              >
+                <div
+                  className={`absolute inset-[3%] transition duration-700 ease-out motion-reduce:transition-none ${p.record}`}
+                >
+                  <Vinyl labelColor={album.labelColor} />
+                </div>
+                <div
+                  className="relative shadow-[0_10px_30px_rgba(0,0,0,0.18)] transition duration-500 ease-out group-hover:scale-[1.03] group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-ink motion-reduce:transition-none"
+                >
+                  <AlbumCover album={album} size={352} preload />
+                </div>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </main>
   );

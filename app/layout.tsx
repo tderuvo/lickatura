@@ -12,12 +12,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#111111',
+  themeColor: '#ffffff',
   viewportFit: 'cover',
 };
 
-// Bare shell: the landing page has no chrome. The header and footer
-// live in app/(sanctum)/layout.tsx, for everything past the covers.
+// The house shell: white paper, nothing else. Each album's world
+// (app/<slug>/layout.tsx) brings its own fonts, colours and chrome.
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>

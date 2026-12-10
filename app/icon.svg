@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <!-- Favicon: the fig simplified for tiny sizes (no seeds, heavier lines). -->
+  <g transform="translate(20 0) rotate(-14 100 135)" fill="none" stroke="#111" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="14" d="M100 52 C 90 52 86 61 84 70 C 80 92 28 108 26 156 C 24 200 60 224 100 224 C 140 224 176 200 174 156 C 172 108 120 92 116 70 C 114 61 110 52 100 52 Z"/>
+    <path stroke-width="14" d="M100 52 C 99 42 102 33 110 26"/>
+    <path fill="#111" stroke="none" d="M100 112 C 82 138 80 174 100 202 C 120 174 118 138 100 112 Z"/>
+  </g>
+</svg>

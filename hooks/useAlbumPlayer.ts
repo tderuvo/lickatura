@@ -1,0 +1,64 @@
+'use client';
+
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { Album } from '@/content/types';
+
+/**
+ * Headless album player: all the behaviour, none of the look.
+ * Each album's world renders its own track list and controls with this,
+ * plus one <audio {...audioProps} /> element somewhere on the page.
+ *
+ * Plays the album in order; tracks without a `src` are skipped.
+ */
+export function useAlbumPlayer(album: Album) {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [current, setCurrent] = useState<number | null>(null);
+  const [playing, setPlaying] = useState(false);
+
+  const track = current === null ? null : album.tracks[current];
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio || !track?.src) return;
+    audio.src = track.src;
+    audio.play().catch(() => setPlaying(false));
+  }, [track]);
+
+  /** Play a track, or toggle pause if it's already the current one. */
+  const select = useCallback(
+    (index: number) => {
+      if (!album.tracks[index]?.src) return;
+      if (index === current) {
+        const audio = audioRef.current;
+        if (!audio) return;
+        if (audio.paused) audio.play();
+        else audio.pause();
+        return;
+      }
+      setCurrent(index);
+    },
+    [album.tracks, current],
+  );
+
+  const next = useCallback(() => {
+    if (current === null) return;
+    const i = album.tracks.findIndex((t, n) => n > current && t.src);
+    if (i === -1) setPlaying(false);
+    else setCurrent(i);
+  }, [album.tracks, current]);
+
+  return {
+    current,
+    track,
+    playing,
+    select,
+    next,
+    hasAudio: album.tracks.some((t) => t.src),
+    audioProps: {
+      ref: audioRef,
+      onPlay: () => setPlaying(true),
+      onPause: () => setPlaying(false),
+      onEnded: next,
+    },
+  };
+}

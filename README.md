@@ -7,30 +7,24 @@ npm install
 npm run dev   # http://localhost:3000
 ```
 
-## Where things live
+## How it's built
+
+See **[DESIGN.md](DESIGN.md)** for the design strategy. In short: the landing page is white paper, the fig and the album covers. Each album has its own bespoke world in `app/<slug>/`.
 
 | What | Where |
 | --- | --- |
-| Site name, tagline, nav | `content/site.ts` |
-| Albums, track lists, lyrics | `content/albums.ts` (newest first) |
-| Gallery photos | `content/gallery.ts` + image files in `public/gallery/` |
-| Album audio and covers | `public/albums/<album-slug>/` (`cover.jpg`, `audio/*.mp3`) |
-| Colors and fonts | `@theme` block in `app/globals.css` |
+| Albums, track lists, lyrics, label colours | `content/albums.ts` |
+| Album covers and audio | `public/albums/<slug>/` (`cover.jpg`, `audio/*.mp3`) |
+| The fig (logo) | `components/Fig.tsx`, favicon in `app/icon.svg` |
+| An album's world | `app/<slug>/` (layout, page, track list, lyrics) |
+| Shared player behaviour | `hooks/useAlbumPlayer.ts` |
+| House colours | `@theme` block in `app/globals.css` |
 
 ## Routes
 
-- `/` home, featuring the latest album
-- `/music` all albums; `/music/[album]` album page with the player
-- `/lyrics` all lyrics; `/lyrics/[album]/[track]` one song
-- `/gallery` photos
-- `/about`
-
-## Adding an album
-
-1. Add files under `public/albums/<slug>/`.
-2. Add an entry at the top of `albums` in `content/albums.ts`, with `src` and `lyrics` per track.
-
-Album and lyrics pages are prerendered at build time from that list.
+- `/` landing page: the fig and the album covers
+- `/noche-cubana`, `/off-the-menu` album worlds
+- `/<album>/lyrics/<track>` lyrics for one song
 
 ## Deploying
 
