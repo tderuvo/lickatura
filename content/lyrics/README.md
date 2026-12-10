@@ -18,4 +18,9 @@ Keep Suno's brackets as they are; the site reads them (`lib/lyrics.ts`):
   `[Bright Cuban tres guitar riff, ...]`, are kept in the file for the record
   but never shown. One exception: a note asking for spoken word (e.g.
   `[Spoken word, ...]`) right under a section tag marks that section as
-  spoken, and it's set apart from the sung lines.
+  spoken, and the stanza after it is set apart from the sung lines.
+- **Named sections** like `[Bridge — El Pregón de los Nueve Hermanos]` show
+  their name ("El Pregón de los Nueve Hermanos") but not the tag.
+- **Call and response**: lines starting `[Call — Sonero]` or
+  `[Response — Coro]` lose the bracket, and the coro's answers are styled
+  apart. Blank lines between stanzas are kept.

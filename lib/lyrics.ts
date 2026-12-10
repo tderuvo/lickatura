@@ -7,16 +7,39 @@ import type { Album, Track } from '@/content/types';
   (see content/lyrics/README.md). Server only: read at build time.
 */
 
+export type LyricLine = {
+  text: string;
+  /** From an inline "[Call — Sonero]" / "[Response — Coro]" prefix. */
+  role?: 'call' | 'response';
+};
+
+export type Stanza = {
+  /** A Suno note calling for spoken word came right before it. */
+  spoken?: boolean;
+  lines: LyricLine[];
+};
+
 export type LyricSection = {
   /** Suno's tag, e.g. "Verse 1", "Chorus". Undefined for lines before any tag. */
   label?: string;
-  /** 'spoken' when Suno's notes for the section call for spoken word. */
-  kind: 'chorus' | 'spoken' | 'instrumental' | 'other';
-  lines: string[];
+  /** A name Suno gave the section after a dash: "[Bridge — El Pregón de los Nueve Hermanos]". */
+  title?: string;
+  kind: 'chorus' | 'instrumental' | 'other';
+  stanzas: Stanza[];
 };
 
+// A section tag is short, has no commas, and names a part of the song anywhere in it
+// ("[Verse 1]", "[Percussion & Brass Montuno Break]"); a name may follow a dash.
+// Production notes are long descriptions, usually with commas.
 const SECTION =
-  /^(intro|outro|verse|pre-?chorus|post-?chorus|chorus|refrain|hook|bridge|interlude|instrumental|break|breakdown|solo|drop|coda|end|final chorus)\b/i;
+  /\b(intro|outro|verse|pre-?chorus|post-?chorus|chorus|refrain|hook|bridge|interlude|instrumental|break|breakdown|solo|drop|coda|end|vamp|montuno)\b/i;
+const INSTRUMENTAL = /instrumental|solo|interlude|break|drop|vamp|montuno/i;
+
+function sectionTag(inner: string) {
+  const [head, ...rest] = inner.split(/\s+[—–-]\s+/);
+  if (head.length > 40 || head.includes(',') || !SECTION.test(head)) return undefined;
+  return { label: head.trim(), title: rest.join(' — ').trim() || undefined };
+}
 
 function lyricsFile(album: Album, track: Track) {
   return path.join(process.cwd(), 'content/lyrics', album.slug, `${String(track.number).padStart(2, '0')}-${track.slug}.txt`);
@@ -32,39 +55,63 @@ export function getRawLyrics(album: Album, track: Track): string | undefined {
   }
 }
 
-/** Suno text into sections: section tags give the shape, production notes are dropped. */
+/** Suno text into sections and stanzas: tags give the shape, production notes are dropped. */
 export function parseLyrics(raw: string): LyricSection[] {
   const sections: LyricSection[] = [];
-  let current: LyricSection | undefined;
+  let section: LyricSection | undefined;
+  let stanza: Stanza | undefined;
+  let spokenNext = false;
 
   for (const line of raw.split(/\r?\n/).map((l) => l.trim())) {
-    const tag = line.match(/^\[(.+)\]$/);
-    if (tag) {
-      const inner = tag[1].trim();
-      if (inner.length <= 30 && SECTION.test(inner)) {
-        current = {
-          label: inner,
-          kind: /chorus|refrain|hook/i.test(inner) && !/pre-?chorus/i.test(inner) ? 'chorus' : 'other',
-          lines: [],
-        };
-        sections.push(current);
-      }
-      // A production note: kept in the file, never shown. One calling for spoken word marks its section.
-      if (current && !current.lines.length && /spoken|recited|narrat/i.test(inner)) current.kind = 'spoken';
+    if (!line) {
+      stanza = undefined; // a blank line ends the stanza
       continue;
     }
-    if (!line) continue;
-    if (!current) {
-      current = { kind: 'other', lines: [] };
-      sections.push(current);
+
+    const whole = line.match(/^\[(.+)\]$/);
+    if (whole) {
+      const inner = whole[1].trim();
+      const tag = sectionTag(inner);
+      if (tag) {
+        const chorus = /chorus|refrain|hook/i.test(tag.label) && !/pre-?chorus/i.test(tag.label);
+        section = { ...tag, kind: chorus ? 'chorus' : 'other', stanzas: [] };
+        sections.push(section);
+        stanza = undefined;
+        spokenNext = false;
+      } else if (/spoken|recited|narrat/i.test(inner)) {
+        // A production note: never shown. One calling for spoken word marks the stanza that follows.
+        spokenNext = true;
+        stanza = undefined;
+      }
+      continue;
     }
-    current.lines.push(line);
+
+    // An inline prefix like "[Call — Sonero] ¡...!" sets the line's role and isn't shown.
+    let text = line;
+    let role: LyricLine['role'];
+    const prefix = line.match(/^\[([^\]]+)\]\s*(.+)$/);
+    if (prefix) {
+      text = prefix[2];
+      if (/\bcall\b|sonero|lead/i.test(prefix[1])) role = 'call';
+      else if (/response|coro|choir/i.test(prefix[1])) role = 'response';
+    }
+
+    if (!section) {
+      section = { kind: 'other', stanzas: [] };
+      sections.push(section);
+    }
+    if (!stanza) {
+      stanza = { spoken: spokenNext || undefined, lines: [] };
+      section.stanzas.push(stanza);
+      spokenNext = false;
+    }
+    stanza.lines.push({ text, role });
   }
 
   // Wordless instrumental sections show as a quiet marker; other empty ones are dropped.
   return sections.flatMap((s) => {
-    if (s.lines.length) return [s];
-    if (s.label && /instrumental|solo|interlude|break|drop/i.test(s.label)) return [{ ...s, kind: 'instrumental' as const }];
+    if (s.stanzas.length) return [s];
+    if (s.label && INSTRUMENTAL.test(s.label)) return [{ ...s, kind: 'instrumental' as const }];
     return [];
   });
 }
