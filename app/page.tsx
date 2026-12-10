@@ -3,6 +3,7 @@ import { ViewTransition } from 'react';
 import { AlbumCover } from '@/components/AlbumCover';
 import { coverTransitionName } from '@/components/CoverSpread';
 import { Fig } from '@/components/Fig';
+import { FrescoFig } from '@/components/FrescoFig';
 import { Vinyl } from '@/components/Vinyl';
 import { site } from '@/content/site';
 import { getAlbums } from '@/lib/albums';
@@ -14,6 +15,10 @@ import { getAlbums } from '@/lib/albums';
   side by side and the record rolls out of the sleeve on hover.
   Clicking a sleeve opens the album: see components/CoverSpread.tsx.
 */
+
+// This album has no sleeve on the table: a fresco fig hangs in its place,
+// and only the fig's heart opens it (components/FrescoFig.tsx).
+const FIG_DOOR = 'off-the-menu';
 
 // Per-position "how it was put down": the sleeve's tilt (record tilts with it)
 // and where the record sits. Cycles if there are more albums.
@@ -43,6 +48,15 @@ export default function Landing() {
       <ul className="flex w-full max-w-sm flex-col gap-10 sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-[8vw]">
         {albums.map((album, i) => {
           const p = placements[i % placements.length];
+          if (album.slug === FIG_DOOR) {
+            return (
+              <li key={album.slug} className={`${p.li} w-[62vw] max-w-72 sm:w-[min(28vw,22rem)] sm:max-w-none sm:self-auto`}>
+                <div className={`drop-shadow-[0_8px_18px_rgba(0,0,0,0.16)] ${p.sleeve}`}>
+                  <FrescoFig href={`/${album.slug}`} label={`Enter ${album.title}`} />
+                </div>
+              </li>
+            );
+          }
           return (
             <li key={album.slug} className={`${p.li} w-[62vw] max-w-72 sm:w-[min(28vw,22rem)] sm:max-w-none sm:self-auto`}>
               <Link

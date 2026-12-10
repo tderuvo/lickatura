@@ -27,6 +27,8 @@ The landing page has white paper, the fig and the album covers. There are no men
 
 The covers are objects on a table, tilted as if just put down. On phones they zigzag down the page with the record peeking out of the sleeve. On laptops they sit side by side, and the record rolls out on hover. Each album sets its record label colour with `labelColor` in `content/albums.ts`. Covers can move; the fig can't.
 
+**The fresco fig:** Off The Menu has no sleeve on the table. In its place hangs a fresco fig (`components/FrescoFig.tsx`): a broken fragment of Pompeian wall plaster, with the house fig ripe and split open between two leaves. It's the same size and in the same spot as the sleeve it replaced. Only the fig's dark heart is a link, a secret door into Off The Menu; the rest is just a painting. It's permanent. Like every fig it doesn't move, and only the heart's colour answers a hover. `FIG_DOOR` in `app/page.tsx` names the album behind it.
+
 **Opening an album:** clicking a sleeve opens it like a CD booklet. The front cover flies from the table to the top of the album page, using React `<ViewTransition>` with a shared name. Meanwhile the back cover unfolds out from behind it on the spine and settles flat on the left, giving the spread back | front. This lives in `components/CoverSpread.tsx` plus `.unfold-back` in `app/globals.css`. It's the one shared mechanic every album page opens with; set `backCover` in `content/albums.ts`. Clicking the fig flies the cover back to its sleeve.
 
 ## Album worlds (`/<slug>`)
