@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { CoreDoor } from './CoreDoor';
 
 /*
   The fig, sketched on the wall: a halved fig in loose pen-and-ink, after the
@@ -8,8 +8,10 @@ import Link from 'next/link';
   sets the ink and the page background shows through.
 
   It takes a sleeve's place on the landing page and is a secret door: only
-  the fig's core (the seed cavity) is a link. Everything else is just a drawing.
-  Like the house mark, it never moves; only the core darkens on hover.
+  the fig's core (the seed cavity) opens it, and only with a short stroke up or
+  down across it, by finger or mouse drag; a tap or click does nothing.
+  Everything else is just a drawing. Like the house mark, it never moves;
+  only the core darkens as it's stroked.
   Ids are fixed (prefix "fresco-"): render it once per page.
 */
 
@@ -207,22 +209,16 @@ export function FrescoFig({ href, label }: { href: string; label: string }) {
             ))}
           </g>
 
-          {/* The core: dense hatching inside a dark edge. The only way in. */}
-          <Link href={href} aria-label={label} className="group cursor-pointer outline-none">
+          {/* The core: dense strokes inside a dark edge. The only way in: stroke it up or down (components/CoreDoor.tsx). */}
+          <CoreDoor href={href} label={label} core={CORE}>
             <g clipPath="url(#fresco-core)" strokeWidth="0.8" pointerEvents="none">
               {CORE_STROKES.map((c, i) => (
                 <path key={i} d={c.d} opacity={c.o} />
               ))}
               <path d="M104 126 C 99 146 99 170 107 192" strokeWidth="1.6" opacity="0.6" strokeDasharray="10 3 6 4" />
             </g>
-            <path
-              d={CORE}
-              fill="currentColor"
-              strokeWidth="1.8"
-              className="[fill-opacity:0] transition-[fill-opacity] duration-300 group-hover:[fill-opacity:0.3] group-focus-visible:[fill-opacity:0.3] motion-reduce:transition-none"
-            />
             <path d={CORE} transform="translate(1 0.6)" strokeWidth="0.7" opacity="0.5" pointerEvents="none" />
-          </Link>
+          </CoreDoor>
         </g>
       </g>
     </svg>
