@@ -27,6 +27,8 @@ The landing page has white paper, the fig and the album covers. There are no men
 
 The covers are objects on a table, tilted as if just put down. On phones they zigzag down the page with the record peeking out of the sleeve. On laptops they sit side by side, and the record rolls out on hover. Each album sets its record label colour with `labelColor` in `content/albums.ts`. Covers can move; the fig can't.
 
+**Opening an album:** clicking a sleeve opens it like a CD booklet. The front cover flies from the table to the top of the album page, using React `<ViewTransition>` with a shared name. Meanwhile the back cover unfolds out from behind it on the spine and settles flat on the left, giving the spread back | front. This lives in `components/CoverSpread.tsx` plus `.unfold-back` in `app/globals.css`. It's the one shared mechanic every album page opens with; set `backCover` in `content/albums.ts`. Clicking the fig flies the cover back to its sleeve.
+
 ## Album worlds (`/<slug>`)
 
 Each album world is its own folder in `app/<slug>/`, containing:

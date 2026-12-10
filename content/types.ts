@@ -17,6 +17,8 @@ export type Album = {
   year: number;
   /** Path under /public, e.g. "/albums/album-one/cover.jpg". */
   cover?: string;
+  /** Back cover, path under /public. Unfolds to the left of the front when the album opens. */
+  backCover?: string;
   /** Colour of the record label on the vinyl that slides out on the landing page. */
   labelColor: string;
   description?: string;

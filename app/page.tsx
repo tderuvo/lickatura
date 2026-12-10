@@ -1,5 +1,7 @@
 import Link from 'next/link';
+import { ViewTransition } from 'react';
 import { AlbumCover } from '@/components/AlbumCover';
+import { coverTransitionName } from '@/components/CoverSpread';
 import { Fig } from '@/components/Fig';
 import { Vinyl } from '@/components/Vinyl';
 import { site } from '@/content/site';
@@ -10,6 +12,7 @@ import { getAlbums } from '@/lib/albums';
   Sleeves sit at a slight tilt, as if just put down. On phones they zigzag
   down the page with the record already peeking out; on laptops they sit
   side by side and the record rolls out of the sleeve on hover.
+  Clicking a sleeve opens the album: see components/CoverSpread.tsx.
 */
 
 // Per-position "how it was put down": the sleeve's tilt (record tilts with it)
@@ -52,11 +55,12 @@ export default function Landing() {
                 >
                   <Vinyl labelColor={album.labelColor} />
                 </div>
-                <div
-                  className="relative shadow-[0_10px_30px_rgba(0,0,0,0.18)] transition duration-500 ease-out group-hover:scale-[1.03] group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-ink motion-reduce:transition-none"
-                >
-                  <AlbumCover album={album} size={352} preload />
-                </div>
+                {/* Same name as the front cover in the album's CoverSpread: clicking flies this sleeve there. */}
+                <ViewTransition name={coverTransitionName(album)} share="cover-fly" default="none">
+                  <div className="relative shadow-[0_10px_30px_rgba(0,0,0,0.18)] transition duration-500 ease-out group-hover:scale-[1.03] group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-ink motion-reduce:transition-none">
+                    <AlbumCover album={album} size={352} preload />
+                  </div>
+                </ViewTransition>
               </Link>
             </li>
           );

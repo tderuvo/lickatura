@@ -11,6 +11,7 @@ export const albums: Album[] = [
     title: 'Noche Cubana',
     year: 2026,
     cover: '/albums/noche-cubana/cover.jpg',
+    backCover: '/albums/noche-cubana/back.jpg',
     labelColor: '#ece6da',
     description: undefined,
     tracks: [
@@ -24,6 +25,7 @@ export const albums: Album[] = [
     title: 'Off The Menu',
     year: 2026,
     cover: '/albums/off-the-menu/cover.jpg',
+    backCover: '/albums/off-the-menu/back.jpg',
     labelColor: '#f0621e',
     description: undefined,
     tracks: [
