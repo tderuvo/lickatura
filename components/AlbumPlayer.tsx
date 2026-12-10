@@ -46,12 +46,12 @@ export function AlbumPlayer({ album }: { album: Album }) {
         {album.tracks.map((t, i) => {
           const isCurrent = i === current;
           return (
-            <li key={t.slug} className="flex items-center gap-4 py-3">
+            <li key={t.slug} className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => select(i)}
                 disabled={!t.src}
-                className="flex flex-1 items-center gap-4 text-left disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex min-h-12 flex-1 items-center gap-4 py-2 text-left disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <span className="w-6 font-mono text-xs text-muted">
                   {isCurrent && playing ? '▶' : String(t.number).padStart(2, '0')}
@@ -61,7 +61,7 @@ export function AlbumPlayer({ album }: { album: Album }) {
               {t.lyrics && (
                 <Link
                   href={`/lyrics/${album.slug}/${t.slug}`}
-                  className="text-xs text-muted hover:text-fg"
+                  className="flex min-h-11 items-center px-2 text-xs text-muted hover:text-fg"
                 >
                   Lyrics
                 </Link>

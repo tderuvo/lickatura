@@ -1,7 +1,5 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
-import { SiteHeader } from '@/components/SiteHeader';
-import { SiteFooter } from '@/components/SiteFooter';
 import { site } from '@/content/site';
 import './globals.css';
 
@@ -13,14 +11,17 @@ export const metadata: Metadata = {
   description: site.description,
 };
 
+export const viewport: Viewport = {
+  themeColor: '#111111',
+  viewportFit: 'cover',
+};
+
+// Bare shell: the landing page has no chrome. The header and footer
+// live in app/(sanctum)/layout.tsx, for everything past the covers.
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col font-sans">
-        <SiteHeader />
-        <main className="mx-auto w-full max-w-4xl flex-1 px-6 py-12">{children}</main>
-        <SiteFooter />
-      </body>
+      <body className="flex min-h-dvh flex-col font-sans">{children}</body>
     </html>
   );
 }

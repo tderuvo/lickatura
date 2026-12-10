@@ -1,34 +1,28 @@
 import Link from 'next/link';
 import { AlbumCover } from '@/components/AlbumCover';
 import { site } from '@/content/site';
-import { getLatestAlbum } from '@/lib/albums';
+import { getAlbums } from '@/lib/albums';
 
-export default function Home() {
-  const latest = getLatestAlbum();
+// The front door: album covers only, no menus. Each cover leads inside.
+export default function Landing() {
+  const albums = getAlbums();
 
   return (
-    <div className="space-y-16">
-      <section>
-        <h1 className="text-4xl font-semibold tracking-tight">{site.name}</h1>
-        <p className="mt-3 text-muted">{site.tagline}</p>
-      </section>
-
-      {latest && (
-        <section className="flex flex-col gap-6 sm:flex-row sm:items-end">
-          <AlbumCover album={latest} size={240} />
-          <div>
-            <p className="text-xs uppercase tracking-widest text-muted">Latest album</p>
-            <h2 className="mt-1 text-2xl font-medium">{latest.title}</h2>
-            <p className="text-sm text-muted">{latest.year}</p>
+    <main className="flex flex-1 items-center justify-center px-6 py-10 pt-[max(2.5rem,env(safe-area-inset-top))] pb-[max(2.5rem,env(safe-area-inset-bottom))]">
+      <h1 className="sr-only">{site.name}</h1>
+      <ul className="flex w-full max-w-4xl flex-col items-center gap-8 sm:flex-row sm:justify-center sm:gap-12">
+        {albums.map((album) => (
+          <li key={album.slug} className="w-[min(72vw,22rem)] sm:w-[min(38vw,24rem)]">
             <Link
-              href={`/music/${latest.slug}`}
-              className="mt-4 inline-block border border-line px-4 py-2 text-sm hover:bg-surface"
+              href={`/music/${album.slug}`}
+              aria-label={`Enter: ${album.title}`}
+              className="block transition duration-300 hover:scale-[1.02] focus-visible:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg active:scale-[0.99]"
             >
-              Listen
+              <AlbumCover album={album} size={384} preload />
             </Link>
-          </div>
-        </section>
-      )}
-    </div>
+          </li>
+        ))}
+      </ul>
+    </main>
   );
 }
