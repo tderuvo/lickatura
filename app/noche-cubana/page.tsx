@@ -15,11 +15,13 @@ export default function NocheCubana() {
       <CoverSpread album={album} className="mx-auto mt-2 max-w-4xl md:mt-6" />
 
       <section className="mt-14 text-center md:mt-20">
-        <p className="text-sm italic tracking-wide opacity-70">The Lickatura Project.</p>
-        <h1 className="mt-3 text-6xl leading-[0.9] font-bold tracking-tight uppercase sm:text-8xl">
+        <p className="text-lg italic opacity-80 sm:text-xl">The Lickatura Project.</p>
+        <h1 className="mt-2 font-[family-name:var(--font-nc-display)] text-5xl font-black leading-[0.95] tracking-[0.02em] uppercase sm:text-7xl md:text-8xl">
           Noche Cubana
         </h1>
-        <p className="mt-5 text-xs tracking-[0.35em] uppercase opacity-70">featuring Los Amantes de Fica</p>
+        <p className="mt-1 text-base opacity-80 sm:text-lg">
+          <i>featuring</i> <span className="tracking-[0.12em] uppercase">Los Amantes de Fica</span>
+        </p>
       </section>
 
       <section className="mx-auto mt-20 max-w-xl">
