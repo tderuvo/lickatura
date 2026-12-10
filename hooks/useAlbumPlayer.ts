@@ -24,6 +24,14 @@ export function useAlbumPlayer(album: Album) {
     audio.play().catch(() => setPlaying(false));
   }, [track]);
 
+  // Stop the music when the visitor leaves the page. Next keeps visited
+  // routes alive in a hidden <Activity> (cacheComponents), so the <audio>
+  // element isn't removed on navigation; effect cleanups do run on hide.
+  useEffect(() => {
+    const audio = audioRef.current;
+    return () => audio?.pause();
+  }, []);
+
   /** Play a track, or toggle pause if it's already the current one. */
   const select = useCallback(
     (index: number) => {
