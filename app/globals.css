@@ -64,3 +64,27 @@ body {
     animation-delay: 0s !important;
   }
 }
+
+/* ── The fresco fig unlocks ────────────────────────────────────────────────
+   After the core is rubbed open (components/CoreDoor.tsx), the fig gives one
+   slight, dying-away shake before Off The Menu opens. The only time a fig moves. */
+.fig-shake {
+  transform-origin: 50% 55%;
+  animation: fig-shake 1000ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+@keyframes fig-shake {
+  0%   { transform: rotate(0deg) translateX(0); }
+  10%  { transform: rotate(-3deg) translateX(-3px); }
+  20%  { transform: rotate(3deg) translateX(3px); }
+  30%  { transform: rotate(-2.5deg) translateX(-2px); }
+  40%  { transform: rotate(2.5deg) translateX(2px); }
+  50%  { transform: rotate(-1.8deg) translateX(-1.5px); }
+  60%  { transform: rotate(1.6deg) translateX(1px); }
+  70%  { transform: rotate(-1deg); }
+  80%  { transform: rotate(0.8deg); }
+  90%  { transform: rotate(-0.3deg); }
+  100% { transform: rotate(0deg) translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fig-shake { animation: none; }
+}
