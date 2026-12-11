@@ -1,4 +1,5 @@
 import { Fraunces } from 'next/font/google';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ViewTransition } from 'react';
 import { AlbumCover } from '@/components/AlbumCover';
@@ -6,6 +7,7 @@ import { coverTransitionName } from '@/components/CoverSpread';
 import { Fig } from '@/components/Fig';
 import { FrescoFig } from '@/components/FrescoFig';
 import { Vinyl } from '@/components/Vinyl';
+import { elsewhere } from '@/content/elsewhere';
 import { site } from '@/content/site';
 import { getAlbums } from '@/lib/albums';
 
@@ -27,7 +29,7 @@ const juicy = { fontFamily: 'var(--font-house)', fontVariationSettings: "'SOFT' 
 const FIG_DOOR = 'off-the-menu';
 
 // Per-position "how it was put down": the sleeve's tilt (record tilts with it)
-// and where the record sits. Cycles if there are more albums.
+// and where the record sits. Cycles if there are more objects on the table.
 const placements: { li: string; sleeve: string; record: string }[] = [
   {
     li: 'self-start',
@@ -41,7 +43,16 @@ const placements: { li: string; sleeve: string; record: string }[] = [
     record:
       '-translate-x-[26%] -rotate-[30deg] sm:translate-x-0 sm:rotate-0 sm:group-hover:translate-x-[38%] sm:group-hover:rotate-[70deg] sm:group-focus-visible:translate-x-[38%]',
   },
+  {
+    li: 'self-start',
+    sleeve: '-rotate-2 sm:-rotate-[3deg] sm:translate-y-3',
+    record:
+      'translate-x-[26%] rotate-[30deg] sm:translate-x-0 sm:rotate-0 sm:group-hover:translate-x-[38%] sm:group-hover:rotate-[70deg] sm:group-focus-visible:translate-x-[38%]',
+  },
 ];
+
+// Width of each object on the table: three across on laptops, zigzagging down on phones.
+const slot = 'w-[62vw] max-w-72 sm:w-[min(24vw,20rem)] sm:max-w-none sm:self-auto';
 
 export default function Landing() {
   const albums = getAlbums();
@@ -57,12 +68,12 @@ export default function Landing() {
           <span className="mt-2 text-xs font-medium tracking-[0.5em] uppercase sm:text-sm">Project</span>
         </h1>
 
-        <ul className="flex w-full max-w-sm flex-col gap-10 sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-[8vw]">
+        <ul className="flex w-full max-w-sm flex-col gap-10 sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-[5vw]">
           {albums.map((album, i) => {
             const p = placements[i % placements.length];
             if (album.slug === FIG_DOOR) {
               return (
-                <li key={album.slug} className={`${p.li} w-[62vw] max-w-72 sm:w-[min(28vw,22rem)] sm:max-w-none sm:self-auto`}>
+                <li key={album.slug} className={`${p.li} ${slot}`}>
                   {/* Drawn on the wall, not put down on the table: no tilt, no shadow. The text colour is the ink. */}
                   <div className="text-[#3a3a3a]">
                     <FrescoFig href={`/${album.slug}`} label={`Enter ${album.title}`} />
@@ -71,7 +82,7 @@ export default function Landing() {
               );
             }
             return (
-              <li key={album.slug} className={`${p.li} w-[62vw] max-w-72 sm:w-[min(28vw,22rem)] sm:max-w-none sm:self-auto`}>
+              <li key={album.slug} className={`${p.li} ${slot}`}>
                 <Link
                   href={`/${album.slug}`}
                   aria-label={`Enter ${album.title}`}
@@ -87,6 +98,35 @@ export default function Landing() {
                     </div>
                   </ViewTransition>
                 </Link>
+              </li>
+            );
+          })}
+          {/* Albums from outside the project, on their own sites: they open in a new tab. */}
+          {elsewhere.map((a, j) => {
+            const p = placements[(albums.length + j) % placements.length];
+            return (
+              <li key={a.slug} className={`${p.li} ${slot}`}>
+                <a
+                  href={a.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${a.title} by ${a.artist} (opens in a new tab)`}
+                  className={`group relative block outline-none transition duration-500 ease-out hover:rotate-0 hover:translate-y-0 focus-visible:rotate-0 motion-reduce:transition-none ${p.sleeve}`}
+                >
+                  <div className={`absolute inset-[3%] transition duration-700 ease-out motion-reduce:transition-none ${p.record}`}>
+                    <Vinyl labelColor={a.labelColor} />
+                  </div>
+                  <div className="relative shadow-[0_10px_30px_rgba(0,0,0,0.18)] transition duration-500 ease-out group-hover:scale-[1.03] group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-ink motion-reduce:transition-none">
+                    <Image
+                      src={a.cover}
+                      alt={`${a.title} cover`}
+                      width={352}
+                      height={352}
+                      sizes="(min-width: 640px) 320px, 62vw"
+                      className="aspect-square w-full object-cover"
+                    />
+                  </div>
+                </a>
               </li>
             );
           })}

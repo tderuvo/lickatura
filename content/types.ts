@@ -43,6 +43,17 @@ export type Album = {
   tracks: Track[];
 };
 
+/** An album with its own website elsewhere, shown on the landing page and linking out. */
+export type ElsewhereAlbum = {
+  slug: string;
+  title: string;
+  artist: string;
+  /** Path under /public, e.g. "/elsewhere/<slug>.jpg". */
+  cover: string;
+  href: string;
+  labelColor: string;
+};
+
 export type Photo = {
   src: string;
   alt: string;
