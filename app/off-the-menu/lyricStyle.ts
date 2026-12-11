@@ -1,5 +1,7 @@
+import type { LyricSheetClasses } from '@/components/LyricSheet';
+
 /** How this album sets lyrics: shared by the song pages and the read-along on the album page. */
-export const lyricStyle = {
+export const lyricStyle: LyricSheetClasses = {
   className: "mt-10 space-y-6 text-base leading-relaxed sm:text-lg",
   sectionClassName: "space-y-4",
   lineClassName: "text-pretty",

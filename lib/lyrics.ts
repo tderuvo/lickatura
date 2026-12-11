@@ -13,6 +13,8 @@ export type LyricLine = {
   role?: 'call' | 'response';
   /** From an inline "[Spoken interjection, ...]" prefix: this one line is spoken. */
   spoken?: boolean;
+  /** The line's meaning in English, from the song's .en.txt translation. */
+  en?: string;
 };
 
 export type Stanza = {
@@ -26,6 +28,8 @@ export type LyricSection = {
   label?: string;
   /** A name Suno gave the section after a dash or colon: "[Bridge — El Pregón de los Nueve Hermanos]". */
   title?: string;
+  /** The section's name in English, from the translation. */
+  titleEn?: string;
   kind: 'chorus' | 'instrumental' | 'other';
   stanzas: Stanza[];
 };
@@ -52,18 +56,50 @@ function roleOf(label: string): LyricLine['role'] {
   return undefined;
 }
 
-function lyricsFile(album: Album, track: Track) {
-  return path.join(process.cwd(), 'content/lyrics', album.slug, `${String(track.number).padStart(2, '0')}-${track.slug}.txt`);
+function lyricsFile(album: Album, track: Track, lang?: 'en') {
+  const name = `${String(track.number).padStart(2, '0')}-${track.slug}${lang ? `.${lang}` : ''}.txt`;
+  return path.join(process.cwd(), 'content/lyrics', album.slug, name);
+}
+
+function readText(file: string) {
+  try {
+    return readFileSync(file, 'utf8').trim() || undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 /** The raw text as pasted from Suno, or undefined if the song has none yet. */
 export function getRawLyrics(album: Album, track: Track): string | undefined {
-  try {
-    const text = readFileSync(lyricsFile(album, track), 'utf8').trim();
-    return text || undefined;
-  } catch {
-    return undefined;
+  return readText(lyricsFile(album, track));
+}
+
+/**
+ * Pair a translation with the original, line by line within each section.
+ * The translation file repeats the original's section tags in order (production
+ * notes and inline prefixes left out). If the two drift out of step, the build
+ * stops here and names the song, rather than putting English under the wrong line.
+ */
+function addTranslation(original: LyricSection[], translation: LyricSection[], where: string) {
+  if (original.length !== translation.length) {
+    throw new Error(`Lyrics translation out of step in ${where}: ${original.length} sections, translation has ${translation.length}.`);
   }
+  return original.map((s, i) => {
+    const t = translation[i];
+    const lines = t.stanzas.flatMap((st) => st.lines);
+    const count = s.stanzas.reduce((n, st) => n + st.lines.length, 0);
+    if (s.kind !== t.kind || lines.length !== count) {
+      throw new Error(
+        `Lyrics translation out of step in ${where}, section ${i + 1} (${s.label ?? 'untitled'}): ${count} lines, translation has ${lines.length}.`,
+      );
+    }
+    let n = 0;
+    return {
+      ...s,
+      titleEn: t.title,
+      stanzas: s.stanzas.map((st) => ({ ...st, lines: st.lines.map((line) => ({ ...line, en: lines[n++].text })) })),
+    };
+  });
 }
 
 /** Suno text into sections and stanzas: tags give the shape, production notes are dropped. */
@@ -135,10 +171,15 @@ export function parseLyrics(raw: string): LyricSection[] {
   });
 }
 
+/** A song's lyrics, with its English translation paired in when there is one. */
 export function getLyrics(album: Album, track: Track) {
   const raw = getRawLyrics(album, track);
-  return raw ? parseLyrics(raw) : undefined;
+  if (!raw) return undefined;
+  const sections = parseLyrics(raw);
+  const en = readText(lyricsFile(album, track, 'en'));
+  return en ? addTranslation(sections, parseLyrics(en), `${album.slug}/${track.slug}`) : sections;
 }
+
 
 /** Every song's lyrics on an album, by track slug (songs without lyrics are left out). */
 export function getAlbumLyrics(album: Album) {

@@ -1,12 +1,14 @@
 'use client';
 
-import { LyricSheet } from '@/components/LyricSheet';
+import { LyricLangSwitch } from '@/components/LyricLangSwitch';
+import { hasTranslation, LyricSheet } from '@/components/LyricSheet';
 import { ReadAlong } from '@/components/ReadAlong';
 import type { Album } from '@/content/types';
 import { useAlbumPlayer } from '@/hooks/useAlbumPlayer';
+import { useLyricLang } from '@/hooks/useLyricLang';
 import { groupBySide } from '@/lib/albums';
 import type { LyricSection } from '@/lib/lyrics';
-import { lyricStyle } from './lyricStyle';
+import { langSwitchStyle, lyricStyle } from './lyricStyle';
 
 const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV'];
 
@@ -14,6 +16,8 @@ const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'
 export function Programme({ album, lyrics }: { album: Album; lyrics: Record<string, LyricSection[]> }) {
   const player = useAlbumPlayer(album);
   const sections = player.track ? lyrics[player.track.slug] : undefined;
+  const [lang, setLang] = useLyricLang();
+  const translated = !!sections && hasTranslation(sections);
 
   return (
     <div className="grid gap-16 md:grid-cols-2 md:items-start md:gap-14">
@@ -60,13 +64,21 @@ export function Programme({ album, lyrics }: { album: Album; lyrics: Record<stri
         {player.track ? (
           <>
             <h3 className="mt-4 text-2xl italic sm:text-3xl">{player.track.title}</h3>
+            {translated && (
+              <LyricLangSwitch lang={lang} onChange={setLang} {...langSwitchStyle} className={`${langSwitchStyle.className} mt-2`} />
+            )}
             {sections ? (
               <ReadAlong
                 trackKey={player.current}
                 progress={player.progress}
                 className="mt-6 max-h-[60vh] overflow-y-auto overscroll-contain px-2 outline-none [scrollbar-width:none] [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_85%,transparent)] md:max-h-[72vh]"
               >
-                <LyricSheet sections={sections} {...lyricStyle} className="space-y-8 py-12 text-base leading-relaxed" />
+                <LyricSheet
+                  sections={sections}
+                  {...lyricStyle}
+                  lang={translated ? lang : 'es'}
+                  className="space-y-8 py-12 text-base leading-relaxed"
+                />
               </ReadAlong>
             ) : (
               <p className="mt-6 italic opacity-50">Letras próximamente.</p>

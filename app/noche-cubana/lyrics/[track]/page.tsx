@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { LyricSheet } from '@/components/LyricSheet';
+import { hasTranslation } from '@/components/LyricSheet';
+import { TranslatableLyrics } from '@/components/TranslatableLyrics';
 import { getAlbum, getTrack } from '@/lib/albums';
 import { getLyrics } from '@/lib/lyrics';
-import { lyricStyle } from '../../lyricStyle';
+import { langSwitchStyle, lyricStyle } from '../../lyricStyle';
 
 const SLUG = 'noche-cubana';
 
@@ -35,7 +36,14 @@ export default async function Lyrics(props: PageProps<'/noche-cubana/lyrics/[tra
       </Link>
       <h1 className="mt-4 text-4xl italic">{track.title}</h1>
       {sections ? (
-        <LyricSheet sections={sections} {...lyricStyle} />
+        <div className="mt-8">
+          <TranslatableLyrics
+            sections={sections}
+            translated={hasTranslation(sections)}
+            sheet={{ ...lyricStyle, className: 'mt-8 space-y-8 text-base leading-relaxed sm:text-lg' }}
+            switchStyle={langSwitchStyle}
+          />
+        </div>
       ) : (
         <p className="mt-12 italic opacity-50">Letras próximamente.</p>
       )}
