@@ -18,18 +18,26 @@ const tilts = ['-rotate-1', 'rotate-[1.5deg]', 'rotate-1', '-rotate-[1.5deg]', '
 const dir = (album: string) => `/albums/${album}/galleria`;
 const wide = (p: GalleryPhoto) => p.width >= p.height;
 
-// Six-column rows on tablets and up: wide prints span 4, tall ones 2.
-// A print left alone on the last row is centred.
+// Six-column rows on tablets and up: wide prints span 4, tall ones 2, so a
+// row is wide + tall or tall + wide. Two wide prints in a row share it 3 + 3.
+// A print left alone in its row is centred.
 function rowSpans(photos: GalleryPhoto[]) {
-  let col = 0;
-  return photos.map((p, i) => {
-    const span = wide(p) ? 4 : 2;
-    if (col + span > 6) col = 0;
-    const start = col;
-    col += span;
-    const alone = i === photos.length - 1 && start === 0;
-    return `${span === 4 ? 'sm:col-span-4' : 'sm:col-span-2'} ${alone ? (span === 4 ? 'sm:col-start-2' : 'sm:col-start-3') : ''}`;
-  });
+  const out: string[] = [];
+  for (let i = 0; i < photos.length; ) {
+    const a = photos[i];
+    const b = photos[i + 1];
+    if (b && wide(a) !== wide(b)) {
+      out.push(wide(a) ? 'sm:col-span-4' : 'sm:col-span-2', wide(b) ? 'sm:col-span-4' : 'sm:col-span-2');
+      i += 2;
+    } else if (b && wide(a) && wide(b)) {
+      out.push('sm:col-span-3', 'sm:col-span-3');
+      i += 2;
+    } else {
+      out.push(wide(a) ? 'sm:col-span-4 sm:col-start-2' : 'sm:col-span-2 sm:col-start-3');
+      i += 1;
+    }
+  }
+  return out;
 }
 
 export function Galleria({ album, photos }: { album: string; photos: GalleryPhoto[] }) {
