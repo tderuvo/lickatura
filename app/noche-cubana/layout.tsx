@@ -37,6 +37,9 @@ export default function NocheCubanaLayout({ children }: LayoutProps<'/noche-cuba
           <Link href="/noche-cubana#banda" className="flex min-h-8 items-center px-2 text-xs tracking-[0.4em] uppercase opacity-70 hover:opacity-100">
             Banda
           </Link>
+          <Link href="/noche-cubana#galleria" className="flex min-h-8 items-center px-2 text-xs tracking-[0.4em] uppercase opacity-70 hover:opacity-100">
+            Galleria
+          </Link>
         </nav>
       </header>
       <div className="flex-1 pb-[max(4rem,env(safe-area-inset-bottom))]">{children}</div>

@@ -26,6 +26,16 @@ export type Band = {
   members: BandMember[];
 };
 
+export type GalleryPhoto = {
+  /** URL-safe id; the photo is /public/albums/<album>/galleria/<slug>.jpg. */
+  slug: string;
+  /** Written under the print, like a note on the back of a photo. */
+  caption: string;
+  /** Pixel size of the file, so the print keeps its shape. */
+  width: number;
+  height: number;
+};
+
 export type Album = {
   /** URL-safe id: the album lives at /<slug>, its media in /public/albums/<slug>/. */
   slug: string;
@@ -40,6 +50,8 @@ export type Album = {
   description?: string;
   /** The album's band, shown below the fold on the album page. */
   band?: Band;
+  /** Band snapshots, shown in the Galleria below the band. */
+  gallery?: GalleryPhoto[];
   tracks: Track[];
 };
 

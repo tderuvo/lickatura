@@ -38,6 +38,14 @@ export const albums: Album[] = [
         { slug: 'el-caracha', name: 'Pablo Ortega', nickname: 'El Caracha', role: 'Percusión' },
       ],
     },
+    // Captions from Tony's file names (~/Downloads/a-photos for Noche Cubana/galleria).
+    gallery: [
+      { slug: 'in-the-studio-2017', caption: 'In the studio, 2017', width: 1600, height: 1200 },
+      { slug: 'antonio-e-antonio', caption: 'Antonio e Antonio, serious discussion', width: 1200, height: 1600 },
+      { slug: 'el-dragon-con-fan', caption: 'El Dragón con fan', width: 1200, height: 1600 },
+      { slug: 'private-jet-tour-2018', caption: 'Private jet tour, 2018', width: 1600, height: 1200 },
+      { slug: 'batman-i-robin', caption: 'Batman i Robin', width: 1600, height: 1200 },
+    ],
   },
   {
     slug: 'off-the-menu',

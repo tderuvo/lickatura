@@ -1,8 +1,9 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import type { Band, BandMember } from '@/content/types';
+import { PhotoViewer, type ViewerPhoto } from './PhotoViewer';
 
 /*
   LOS AMANTES DE FICA: the band as photos tacked to a Havana bar wall.
@@ -28,20 +29,14 @@ const label = (m: BandMember) => (m.nickname ? `${m.name}, “${m.nickname}”` 
 
 export function Banda({ album, band }: { album: string; band: Band }) {
   const [open, setOpen] = useState<number | null>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
-  const member = open === null ? null : band.members[open];
   const count = band.members.length;
-
-  useEffect(() => {
-    const d = dialog.current;
-    if (!d) return;
-    if (open !== null && !d.open) d.showModal();
-    if (open === null && d.open) d.close();
-  }, [open]);
-
-  const step = (by: number) => setOpen((i) => (i === null ? i : (i + by + count) % count));
-  // Swipe left/right on phones to step through the band.
-  const swipeX = useRef<number | null>(null);
+  const photos: ViewerPhoto[] = band.members.map((m) => ({
+    key: m.slug,
+    src: `${dir(album)}/${m.slug}.jpg`,
+    alt: `${label(m)}: ${band.name}, ${m.role.toLowerCase()}`,
+    width: 1200,
+    height: 1600,
+  }));
 
   return (
     <>
@@ -72,68 +67,7 @@ export function Banda({ album, band }: { album: string; band: Band }) {
         ))}
       </ul>
 
-      <dialog
-        ref={dialog}
-        onClose={() => setOpen(null)}
-        onClick={(e) => {
-          if (e.target === e.currentTarget) setOpen(null); // click on the dark around the photo
-        }}
-        onKeyDown={(e) => {
-          if (e.key === 'ArrowRight') step(1);
-          if (e.key === 'ArrowLeft') step(-1);
-        }}
-        aria-label={member ? `${label(member)}, ${member.role}` : undefined}
-        className="m-auto max-h-none max-w-none bg-transparent p-0 text-[#ece6da] backdrop:bg-black/90 backdrop:backdrop-blur-sm"
-      >
-        {member && (
-          <figure
-            className="flex flex-col items-center px-4"
-            onTouchStart={(e) => (swipeX.current = e.touches[0].clientX)}
-            onTouchEnd={(e) => {
-              if (swipeX.current === null) return;
-              const dx = e.changedTouches[0].clientX - swipeX.current;
-              if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
-              swipeX.current = null;
-            }}
-          >
-            <Image
-              key={member.slug}
-              src={`${dir(album)}/${member.slug}.jpg`}
-              alt={`${label(member)}: ${band.name}, ${member.role.toLowerCase()}`}
-              width={1200}
-              height={1600}
-              sizes="(min-width: 640px) 70vh, 92vw"
-              className="h-auto max-h-[82svh] w-auto max-w-[92vw] shadow-[0_20px_60px_rgba(0,0,0,0.8)]"
-            />
-            <figcaption className="mt-4 flex w-full max-w-md items-center justify-between gap-4 text-sm italic">
-              <button
-                type="button"
-                onClick={() => step(-1)}
-                className="min-h-11 min-w-11 opacity-70 hover:opacity-100"
-                aria-label="Anterior"
-              >
-                ←
-              </button>
-              <span className="tracking-[0.3em] not-italic uppercase opacity-60 text-xs">
-                {open! + 1} / {count}
-              </span>
-              <button
-                type="button"
-                onClick={() => step(1)}
-                className="min-h-11 min-w-11 opacity-70 hover:opacity-100"
-                aria-label="Siguiente"
-              >
-                →
-              </button>
-            </figcaption>
-          </figure>
-        )}
-        <form method="dialog" className="fixed top-[max(0.75rem,env(safe-area-inset-top))] right-3">
-          <button className="min-h-11 min-w-11 text-3xl leading-none opacity-70 hover:opacity-100" aria-label="Cerrar">
-            ×
-          </button>
-        </form>
-      </dialog>
+      <PhotoViewer photos={photos} open={open} onOpen={setOpen} />
     </>
   );
 }
