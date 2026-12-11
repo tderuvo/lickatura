@@ -23,4 +23,8 @@ Keep Suno's brackets as they are; the site reads them (`lib/lyrics.ts`):
   their name ("El Pregón de los Nueve Hermanos") but not the tag.
 - **Call and response**: lines starting `[Call — Sonero]` or
   `[Response — Coro]` lose the bracket, and the coro's answers are styled
-  apart. Blank lines between stanzas are kept.
+  apart. A short label on its own line (`[Rhythmic spoken-sung call]`) sets
+  the role of the line after it. Blank lines between stanzas are kept.
+- **Spoken lines**: a line starting with a note like
+  `[Spoken interjection, teasing giggle]` loses the bracket and is set in the
+  spoken style, between the sung lines around it.

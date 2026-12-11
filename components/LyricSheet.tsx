@@ -9,7 +9,11 @@ type Classes = {
   /** A section's name, when Suno gave it one. */
   titleClassName?: string;
   stanzaClassName?: string;
+  /** Each line. Defaults to balanced wrapping, which suits centred text. */
+  lineClassName?: string;
   spokenClassName?: string;
+  /** A single spoken line among sung ones (an interjection). */
+  spokenLineClassName?: string;
   callClassName?: string;
   responseClassName?: string;
   instrumentalClassName?: string;
@@ -42,7 +46,7 @@ export function LyricSheet({ sections, instrumentalText = 'instrumental', ...c }
                 {st.lines.map((line, k) => (
                   <span
                     key={k}
-                    className={cx('block text-balance', line.role === 'call' && c.callClassName, line.role === 'response' && c.responseClassName)}
+                    className={cx('block', c.lineClassName ?? 'text-balance', line.role === 'call' && c.callClassName, line.role === 'response' && c.responseClassName, line.spoken && !st.spoken && c.spokenLineClassName)}
                   >
                     {line.text}
                   </span>
