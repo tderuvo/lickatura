@@ -19,11 +19,11 @@ This is a creative outlet, not a product. Any rule here can be broken whenever a
 
 ## There's no house wordmark
 
-Each album gets its own lettering for "The Lickatura Project", matched to the album's vibe. The house speaks only through the fig.
+Each album gets its own lettering for "The Lickatura Project", matched to the album's vibe. The house has one wordmark of its own, used only on the landing page: *the* **Lickatura** PROJECT, set in Fraunces italic with its SOFT and WONK axes turned up (round, juicy, a little cheeky, like the fig).
 
 ## The landing page (`/`)
 
-The landing page has white paper, the fig and the album covers. There are no menus and no words.
+The landing page has white paper, the fig, the house wordmark and the album covers on the first screen, with no menus. Below the fold is a short "about" (the words live in `site.about` in `content/site.ts`), a first draft that will grow.
 
 The covers are objects on a table, tilted as if just put down. On phones they zigzag down the page with the record peeking out of the sleeve. On laptops they sit side by side, and the record rolls out on hover. Each album sets its record label colour with `labelColor` in `content/albums.ts`. Covers can move; the fig can't.
 
