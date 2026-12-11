@@ -10,6 +10,22 @@ export type Track = {
   src?: string;
 };
 
+export type BandMember = {
+  /** URL-safe id; photos are /public/albums/<album>/band/<slug>.jpg (the full card) and <slug>-portrait.jpg (cropped). */
+  slug: string;
+  /** Given name(s) and surname, without the nickname, e.g. "Vincenzo Cavallero". */
+  name: string;
+  /** As printed on the card, e.g. "El Coronel". */
+  nickname?: string;
+  /** Instrument, as printed on the card, e.g. "Charango". */
+  role: string;
+};
+
+export type Band = {
+  name: string;
+  members: BandMember[];
+};
+
 export type Album = {
   /** URL-safe id: the album lives at /<slug>, its media in /public/albums/<slug>/. */
   slug: string;
@@ -22,6 +38,8 @@ export type Album = {
   /** Colour of the record label on the vinyl that slides out on the landing page. */
   labelColor: string;
   description?: string;
+  /** The album's band, shown below the fold on the album page. */
+  band?: Band;
   tracks: Track[];
 };
 

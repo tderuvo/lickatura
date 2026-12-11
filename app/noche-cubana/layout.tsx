@@ -28,11 +28,16 @@ export default function NocheCubanaLayout({ children }: LayoutProps<'/noche-cuba
       className={`${slab.variable} ${caslon.variable} flex flex-1 flex-col bg-[#0b0b0b] text-[#ece6da] selection:bg-[#ece6da] selection:text-[#0b0b0b]`}
       style={{ fontFamily: 'var(--font-nc), serif' }}
     >
-      <header className="flex items-center justify-between px-4 pt-[max(1rem,env(safe-area-inset-top))]">
+      <header className="flex items-start justify-between px-4 pt-[max(1rem,env(safe-area-inset-top))]">
         <HomeFig className="opacity-80 hover:opacity-100" />
-        <Link href="/noche-cubana/lyrics" className="flex min-h-11 items-center px-2 text-xs tracking-[0.4em] uppercase opacity-70 hover:opacity-100">
-          Lyrics
-        </Link>
+        <nav className="flex flex-col items-end">
+          <Link href="/noche-cubana/lyrics" className="flex min-h-8 items-center px-2 text-xs tracking-[0.4em] uppercase opacity-70 hover:opacity-100">
+            Lyrics
+          </Link>
+          <Link href="/noche-cubana#banda" className="flex min-h-8 items-center px-2 text-xs tracking-[0.4em] uppercase opacity-70 hover:opacity-100">
+            Banda
+          </Link>
+        </nav>
       </header>
       <div className="flex-1 pb-[max(4rem,env(safe-area-inset-bottom))]">{children}</div>
     </div>

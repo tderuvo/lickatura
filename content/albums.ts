@@ -23,6 +23,21 @@ export const albums: Album[] = [
       { number: 6, side: 'Lado B', slug: 'hombres-de-la-noche', src: '/albums/noche-cubana/audio/06-hombres-de-la-noche.mp3', title: 'Hombres de la Noche' },
       { number: 7, side: 'Lado B', slug: 'un-dia-hermoso', src: '/albums/noche-cubana/audio/07-un-dia-hermoso.mp3', title: 'Un Día Hermoso' },
     ],
+    // Names and instruments as printed on the portrait cards (~/Downloads/a-photos for Noche Cubana).
+    band: {
+      name: 'Los Amantes de Fica',
+      members: [
+        { slug: 'el-dragon', name: 'Antonio', nickname: 'El Dragón', role: 'Voz y guitarra' },
+        { slug: 'el-luz', name: 'Juan Antonio Lucero', nickname: 'El Luz', role: 'Guitarra' },
+        { slug: 'juanito', name: 'Juan Daniels', nickname: 'Juanito', role: 'Tres cubano' },
+        { slug: 'el-coronel', name: 'Vincenzo Cavallero', nickname: 'El Coronel', role: 'Charango' },
+        { slug: 'el-maestro', name: 'Giovanni Del Higo', nickname: 'El Maestro', role: 'Piano' },
+        { slug: 'paulinho', name: 'Pablo Ventura', nickname: 'Paulinho', role: 'Trompeta' },
+        { slug: 'el-bajo', name: 'Victor Cavallero', nickname: 'El Bajo', role: 'Contrabajo' },
+        { slug: 'tony', name: 'Antonio Cavallero', nickname: 'Tony', role: 'Percusión' },
+        { slug: 'el-caracha', name: 'Pablo Ortega', nickname: 'El Caracha', role: 'Percusión' },
+      ],
+    },
   },
   {
     slug: 'off-the-menu',

@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { CoverSpread } from '@/components/CoverSpread';
 import { getAlbum } from '@/lib/albums';
 import { getAlbumLyrics } from '@/lib/lyrics';
+import { Banda } from './Banda';
 import { Programme } from './Programme';
 
 export const metadata: Metadata = { title: 'Noche Cubana' };
@@ -29,6 +30,20 @@ export default function NocheCubana() {
       <section className="mx-auto mt-20 max-w-xl md:max-w-5xl">
         <Programme album={album} lyrics={lyrics} />
       </section>
+
+      {album.band && (
+        <section id="banda" aria-labelledby="banda-title" className="mx-auto mt-32 max-w-4xl scroll-mt-8 text-center sm:mt-40">
+          <p className="text-xs tracking-[0.5em] uppercase opacity-60">La Banda</p>
+          <h2
+            id="banda-title"
+            className="mt-3 font-[family-name:var(--font-nc-display)] text-4xl font-black leading-[0.95] tracking-[0.02em] uppercase sm:text-6xl"
+          >
+            {album.band.name}
+          </h2>
+          <p className="mt-3 italic opacity-70">La Habana, Cuba</p>
+          <Banda album={album.slug} band={album.band} />
+        </section>
+      )}
     </div>
   );
 }

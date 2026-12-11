@@ -61,6 +61,10 @@ What's shared is behaviour and data, not looks:
 
 Credits and liner notes, photo galleries for each album, an album-specific fig for each world, and custom audio controls in place of the native ones.
 
+## Bands
+
+An album can have a band (`band` in `content/albums.ts`: name plus members with nickname and instrument). Noche Cubana's is **Los Amantes de Fica**. Below the fold on the album page, the members are photos tacked to a Havana bar wall (`app/noche-cubana/Banda.tsx`): slightly crooked portraits with a bone border, the nickname in Caslon italic, and the name and instrument set like the programme. Selecting one opens the full sepia card in a dialog (arrows, swipe, Esc). "Banda" under "Lyrics" in the header jumps there. The photos are in `public/albums/<album>/band/`: `<slug>.jpg` is the full card, `<slug>-portrait.jpg` the cropped portrait. The Buena Vista Social Club photo in the source folder is mood reference only and is not used.
+
 ## Lyrics
 
 Lyrics are kept as raw Suno text, one file per song, in `content/lyrics/<album>/<NN>-<track>.txt` (see `content/lyrics/README.md`). `lib/lyrics.ts` reads them at build time. Suno's section tags give a song its shape, and its production notes are kept in the file but never shown. `components/LyricSheet.tsx` renders the sections, and each album styles them.
