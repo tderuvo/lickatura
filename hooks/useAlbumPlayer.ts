@@ -14,6 +14,8 @@ export function useAlbumPlayer(album: Album) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [current, setCurrent] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
+  /** How far through the current track, 0 to 1. */
+  const [progress, setProgress] = useState(0);
 
   const track = current === null ? null : album.tracks[current];
 
@@ -21,6 +23,7 @@ export function useAlbumPlayer(album: Album) {
     const audio = audioRef.current;
     if (!audio || !track?.src) return;
     audio.src = track.src;
+    setProgress(0);
     audio.play().catch(() => setPlaying(false));
   }, [track]);
 
@@ -59,6 +62,7 @@ export function useAlbumPlayer(album: Album) {
     current,
     track,
     playing,
+    progress,
     select,
     next,
     hasAudio: album.tracks.some((t) => t.src),
@@ -67,6 +71,10 @@ export function useAlbumPlayer(album: Album) {
       onPlay: () => setPlaying(true),
       onPause: () => setPlaying(false),
       onEnded: next,
+      onTimeUpdate: (e: React.SyntheticEvent<HTMLAudioElement>) => {
+        const a = e.currentTarget;
+        if (a.duration > 0) setProgress(a.currentTime / a.duration);
+      },
     },
   };
 }

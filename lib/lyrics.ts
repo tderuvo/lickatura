@@ -140,6 +140,16 @@ export function getLyrics(album: Album, track: Track) {
   return raw ? parseLyrics(raw) : undefined;
 }
 
+/** Every song's lyrics on an album, by track slug (songs without lyrics are left out). */
+export function getAlbumLyrics(album: Album) {
+  const out: Record<string, LyricSection[]> = {};
+  for (const t of album.tracks) {
+    const sections = getLyrics(album, t);
+    if (sections) out[t.slug] = sections;
+  }
+  return out;
+}
+
 /** Track slugs that have lyrics, for lists and prev/next links. */
 export function tracksWithLyrics(album: Album) {
   return new Set(album.tracks.filter((t) => getRawLyrics(album, t)).map((t) => t.slug));

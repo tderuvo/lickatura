@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CoverSpread } from '@/components/CoverSpread';
 import { getAlbum } from '@/lib/albums';
+import { getAlbumLyrics } from '@/lib/lyrics';
 import { Menu } from './Menu';
 
 export const metadata: Metadata = { title: 'Off The Menu' };
@@ -26,8 +27,8 @@ export default function OffTheMenu() {
         </h1>
       </section>
 
-      <section className="mx-auto mt-12 max-w-xl md:mt-16 md:rotate-[1deg]">
-        <Menu album={album} />
+      <section className="mx-auto mt-12 max-w-xl md:mt-16 md:max-w-5xl">
+        <Menu album={album} lyrics={getAlbumLyrics(album)} />
       </section>
     </div>
   );

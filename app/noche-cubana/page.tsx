@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CoverSpread } from '@/components/CoverSpread';
 import { getAlbum } from '@/lib/albums';
+import { getAlbumLyrics } from '@/lib/lyrics';
 import { Programme } from './Programme';
 
 export const metadata: Metadata = { title: 'Noche Cubana' };
@@ -9,6 +10,7 @@ export const metadata: Metadata = { title: 'Noche Cubana' };
 export default function NocheCubana() {
   const album = getAlbum('noche-cubana');
   if (!album) notFound();
+  const lyrics = getAlbumLyrics(album);
 
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6">
@@ -24,8 +26,8 @@ export default function NocheCubana() {
         </p>
       </section>
 
-      <section className="mx-auto mt-20 max-w-xl">
-        <Programme album={album} />
+      <section className="mx-auto mt-20 max-w-xl md:max-w-5xl">
+        <Programme album={album} lyrics={lyrics} />
       </section>
     </div>
   );
