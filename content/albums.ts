@@ -64,6 +64,7 @@ export const albums: Album[] = [
       { number: 5, side: 'Side B', slug: 'hombres-de-la-noche', src: '/albums/off-the-menu/audio/05-hombres-de-la-noche.mp3', title: 'Hombres de la Noche' },
       { number: 6, side: 'Side B', slug: 'sabores-off-the-menu', src: '/albums/off-the-menu/audio/06-sabores-off-the-menu.mp3', title: 'Sabores (Off the Menu)' },
       { number: 7, side: 'Side B', slug: 'antojos-back-for-seconds', src: '/albums/off-the-menu/audio/07-antojos-back-for-seconds.mp3', title: 'Antojos (Back for Seconds)' },
+      { number: 8, side: 'Side B', slug: 'off-the-menu', src: '/albums/off-the-menu/audio/08-off-the-menu.mp3', title: 'Off The Menu' },
     ],
   },
 ];
